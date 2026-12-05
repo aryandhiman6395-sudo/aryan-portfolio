@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b20d6">
+<meta name="description" content="Aryan Dhiman — digital creator, developer and portfolio.">
+<title>Projects | Aryan Dhiman</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* =========================================
+   SIX SMALL PROJECT CARDS
+========================================= */
+
+main.container .projects-section .project-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+}
+
+main.container .projects-section .project-grid > .project-card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #17132c !important;
+    background: #fff !important;
+    background-image: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    transform: none;
+    transition: box-shadow .2s ease, transform .2s ease !important;
+}
+
+main.container .projects-section .project-grid > .project-card:hover {
+    background: #fff !important;
+    background-image: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.12) !important;
+    transform: translateY(-3px) !important;
+}
+
+/* Exact 4:3 image area */
+main.container .projects-section .project-grid .project-card-image {
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #f1f2f5 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+}
+
+main.container .projects-section .project-grid .project-card-image img {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Card title */
+main.container .projects-section .project-grid .project-card-caption {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 12px 8px !important;
+    color: #17132c !important;
+    background: #fff !important;
+    text-align: center !important;
+}
+
+main.container .projects-section .project-grid .project-card-caption h3 {
+    margin: 0 !important;
+    color: #17132c !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+}
+
+/* View link */
+main.container .projects-section .project-grid .project-view {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+    margin: 0 0 14px !important;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    main.container .projects-section .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+    main.container .projects-section .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    main.container .projects-section .project-grid > .project-card {
+        border-radius: 13px !important;
+    }
+
+    main.container .projects-section .project-grid .project-card-caption {
+        min-height: 48px !important;
+        padding: 9px 5px !important;
+    }
+
+    main.container .projects-section .project-grid .project-card-caption h3 {
+        font-size: 12px !important;
+    }
+
+    main.container .projects-section .project-grid .project-view {
+        margin-bottom: 12px !important;
+    }
+}
+/* Featured card image — slightly bigger */
+.featured-slide > img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    flex-shrink: 0 !important;
+}
+.featured-slide > img {
+    border-radius: 14px !important;
+}
+
+/* FEATURED PROJECT CARD — COMPACT SIZE */
+
+#featuredSlider .featured-slide {
+    min-height: 330px !important;
+    padding: 28px 5% !important;
+    border-radius: 24px !important;
+}
+
+#featuredSlider .featured-slide > img {
+    height: 285px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+    border-radius: 14px !important;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+    #featuredSlider .featured-slide {
+        min-height: 290px !important;
+        padding: 22px 5% !important;
+    }
+
+    #featuredSlider .featured-slide > img {
+        height: 245px !important;
+    }
+}
+
+@media (max-width: 540px) {
+    #featuredSlider .featured-slide {
+        min-height: auto !important;
+        padding: 22px 18px 12px !important;
+    }
+
+    #featuredSlider .featured-slide > img {
+        height: 180px !important;
+    }
+}
+#featuredSlider .featured-slide > img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+    align-self: center;
+}
+/* GAP BELOW OUR PROJECTS HEADING */
+main.container > .page-intro {
+    margin-bottom: 30px !important;
+    padding-bottom: 0 !important;
+}
+
+main.container > .projects-section {
+    padding-top: 0 !important;
+}
+/* SPACING BETWEEN 6 PROJECT CARDS */
+main.container .projects-section .project-grid {
+    column-gap: 24px !important;
+    row-gap: 30px !important;
+}
+
+/* MOBILE SPACING */
+@media (max-width: 540px) {
+    main.container .projects-section .project-grid {
+        column-gap: 14px !important;
+        row-gap: 22px !important;
+    }
+}
+/* OUR PROJECTS HEADING SIZE */
+main.container > .page-intro h1 {
+    font-size: 36px !important;
+}
+
+@media (max-width: 540px) {
+    main.container > .page-intro h1 {
+        font-size: 32px !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="container">
+<header class="site-header">
+
+    <a class="logo" href="index.html" aria-label="Aryan Dhiman home">
+        A<span>D</span>
+    </a>
+
+    <button class="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2.2"
+             stroke-linecap="round"
+             aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+
+    </button>
+
+    <nav class="menu-panel" aria-label="Main navigation">
+        <a href="index.html">
+            <span class="nav-dot"></span>Home
+        </a>
+
+        <a href="projects.html" class="active">
+            <span class="nav-dot"></span>Projects
+        </a>
+
+        <a href="services.html">
+            <span class="nav-dot"></span>Services
+        </a>
+
+        <a href="contact.html">
+            <span class="nav-dot"></span>Contact
+        </a>
+    </nav>
+
+</header>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+<section class="page-intro">
+    <h1>My <span class="accent">Projects</span></h1>
+
+</section>
+
+<section class="projects-section" style="padding-top:10px">
+
+<!-- =========================================
+     FEATURED SLIDER — 7 SLIDES
+========================================= -->
+
+<div class="featured-slider" id="featuredSlider">
+<div class="featured-track" id="featuredTrack">
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">★ Featured Project</span>
+            <h2>Task Tracker App</h2>
+            <p>A modern task management app to organize your life.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/project-phone.jpg" alt="Task Tracker App">
+    </article>
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">✦ Creative Project</span>
+            <h2>E-Commerce Website</h2>
+            <p>A premium online shopping experience with modern design.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/portrait.jpg" alt="E-Commerce Website">
+    </article>
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">★ Featured Design</span>
+            <h2>Portfolio Website</h2>
+            <p>A creative and professional website to showcase your work.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/portrait.jpg" alt="Portfolio Website">
+    </article>
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">✦ Smart Solutions</span>
+            <h2>Analytics Dashboard</h2>
+            <p>Track performance, insights and business growth.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/portrait.jpg" alt="Analytics Dashboard">
+    </article>
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">✦ Business Project</span>
+            <h2>Client Portal</h2>
+            <p>A smart platform to manage clients and business operations.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/portrait.jpg" alt="Client Portal">
+    </article>
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">★ Creative Project</span>
+            <h2>Gaming Website</h2>
+            <p>An immersive gaming experience with modern visuals.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/portrait.jpg" alt="Gaming Website">
+    </article>
+
+    <article class="featured featured-slide">
+        <div class="featured-copy">
+            <span class="eyebrow">✦ New Project</span>
+            <h2>Digital Marketing</h2>
+            <p>Creative digital experiences and online brand growth.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">View →</a>
+                <a class="btn btn-outline" href="contact.html">◎ Preview</a>
+            </div>
+        </div>
+        <img src="assets/portrait.jpg" alt="Digital Marketing">
+    </article>
+
+</div>
+</div>
+
+<!-- 7 SLIDER DOTS -->
+<div class="project-dots" id="featuredDots"
+     aria-label="Featured project slides">
+    <button class="active" aria-label="Slide 1"></button>
+    <button aria-label="Slide 2"></button>
+    <button aria-label="Slide 3"></button>
+    <button aria-label="Slide 4"></button>
+    <button aria-label="Slide 5"></button>
+    <button aria-label="Slide 6"></button>
+    <button aria-label="Slide 7"></button>
+</div>
+
+<!-- =========================================
+     SIX SMALL PROJECT CARDS
+========================================= -->
+
+<div class="project-grid">
+
+    <article class="project-card">
+        <div class="project-card-image">
+            <img src="assets/hoodie.jpg"
+                 alt="E-Commerce Website" loading="lazy">
+        </div>
+        <div class="project-card-caption">
+            <h3>E-Commerce Website</h3>
+        </div>
+        <a class="project-view" href="contact.html">View →</a>
+    </article>
+
+    <article class="project-card">
+        <div class="project-card-image">
+            <img src="assets/portrait.jpg"
+                 alt="Task Management App" loading="lazy">
+        </div>
+        <div class="project-card-caption">
+            <h3>Task Management App</h3>
+        </div>
+        <a class="project-view" href="contact.html">View →</a>
+    </article>
+
+    <article class="project-card">
+        <div class="project-card-image">
+            <img src="assets/portrait.jpg"
+                 alt="Portfolio Website" loading="lazy">
+        </div>
+        <div class="project-card-caption">
+            <h3>Portfolio Website</h3>
+        </div>
+        <a class="project-view" href="contact.html">View →</a>
+    </article>
+
+    <article class="project-card">
+        <div class="project-card-image">
+            <img src="assets/portrait.jpg"
+                 alt="Analytics Dashboard" loading="lazy">
+        </div>
+        <div class="project-card-caption">
+            <h3>Analytics Dashboard</h3>
+        </div>
+        <a class="project-view" href="contact.html">View →</a>
+    </article>
+
+    <article class="project-card">
+        <div class="project-card-image">
+            <img src="assets/portrait.jpg"
+                 alt="Client Portal" loading="lazy">
+        </div>
+        <div class="project-card-caption">
+            <h3>Client Portal</h3>
+        </div>
+        <a class="project-view" href="contact.html">View →</a>
+    </article>
+
+    <article class="project-card">
+        <div class="project-card-image">
+            <img src="assets/portrait.jpg"
+                 alt="Gaming Website" loading="lazy">
+        </div>
+        <div class="project-card-caption">
+            <h3>Gaming Website</h3>
+        </div>
+        <a class="project-view" href="contact.html">View →</a>
+    </article>
+
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <span>
+            © <span id="year">2026</span>
+            Aryan Dhiman. All rights reserved.
+        </span>
+        
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- FEATURED SLIDER JAVASCRIPT -->
+<script>
+(() => {
+    const slider = document.getElementById("featuredSlider");
+    const track = document.getElementById("featuredTrack");
+    const dotsContainer = document.getElementById("featuredDots");
+
+    if (!slider || !track || !dotsContainer) return;
+
+    const slides = Array.from(track.children);
+    const dots = Array.from(dotsContainer.children);
+
+    if (!slides.length || dots.length !== slides.length) return;
+
+    let current = 0;
+    let timer = null;
+    let startX = 0;
+    let currentX = 0;
+    let dragging = false;
+    let moved = false;
+    let pointerId = null;
+    let suppressClick = false;
+
+    const delay = 3500;
+    const threshold = 45;
+
+    function updateSlider() {
+        track.style.transform =
+            `translate3d(-${current * 100}%, 0, 0)`;
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === current);
+        });
+    }
+
+    function nextSlide() {
+        current = (current + 1) % slides.length;
+        updateSlider();
+    }
+
+    function previousSlide() {
+        current = (current - 1 + slides.length) % slides.length;
+        updateSlider();
+    }
+
+    function stopAuto() {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    function startAuto() {
+        stopAuto();
+        if (document.hidden || dragging) return;
+        timer = setInterval(nextSlide, delay);
+    }
+
+    updateSlider();
+    startAuto();
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            if (dragging) return;
+            current = index;
+            updateSlider();
+            startAuto();
+        });
+    });
+
+    slider.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+
+        dragging = true;
+        moved = false;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        currentX = event.clientX;
+
+        stopAuto();
+        slider.classList.add("dragging");
+        track.style.transition = "none";
+        slider.setPointerCapture(event.pointerId);
+    });
+
+    slider.addEventListener("pointermove", (event) => {
+        if (!dragging || event.pointerId !== pointerId) return;
+
+        currentX = event.clientX;
+        const distance = currentX - startX;
+
+        if (Math.abs(distance) > 7) moved = true;
+
+        track.style.transform =
+            `translate3d(calc(-${current * 100}% + ${distance}px), 0, 0)`;
+    });
+
+    function releaseSwipe(event) {
+        if (!dragging || event.pointerId !== pointerId) return;
+
+        const distance = currentX - startX;
+
+        dragging = false;
+        pointerId = null;
+        slider.classList.remove("dragging");
+
+        track.style.transition =
+            "transform .65s cubic-bezier(.22,.61,.36,1)";
+
+        if (distance < -threshold) {
+            nextSlide();
+        } else if (distance > threshold) {
+            previousSlide();
+        } else {
+            updateSlider();
+        }
+
+        if (moved) {
+            suppressClick = true;
+            setTimeout(() => {
+                suppressClick = false;
+            }, 350);
+        }
+
+        startAuto();
+    }
+
+    slider.addEventListener("pointerup", releaseSwipe);
+    slider.addEventListener("pointercancel", releaseSwipe);
+
+    slider.addEventListener("click", (event) => {
+        if (suppressClick) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    }, true);
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopAuto();
+        } else {
+            startAuto();
+        }
+    });
+
+    slider.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+            nextSlide();
+            startAuto();
+        } else if (event.key === "ArrowLeft") {
+            previousSlide();
+            startAuto();
+        }
+    });
+})();
+</script>
+
+</body>
+</html>

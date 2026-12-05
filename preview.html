@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Preview | Aryan Dhiman</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #fff;
+}
+
+.preview-header {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.preview-header h3 {
+    font-size: 16px;
+    color: #222;
+}
+
+.close-btn {
+    background: #e32636;
+    color: #fff;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 58px);
+    border: 0;
+}
+
+@media(max-width:540px) {
+    .preview-header {
+        padding: 0 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="preview-header">
+    <h3>Website Preview</h3>
+    <button class="close-btn" onclick="closePreview()">
+        ✕ Close Preview
+    </button>
+</header>
+
+<iframe id="websiteFrame" src="about:blank"></iframe>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const website = params.get("site");
+
+if (website && /^https?:\/\//i.test(website)) {
+    document.getElementById("websiteFrame").src = website;
+} else {
+    document.querySelector(".preview-header h3").textContent =
+        "No website selected";
+}
+
+function closePreview() {
+    if (document.referrer &&
+        new URL(document.referrer).origin === location.origin) {
+        history.back();
+    } else {
+        window.location.href = "services.html";
+    }
+}
+</script>
+
+</body>
+</html>

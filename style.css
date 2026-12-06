@@ -1325,3 +1325,42 @@ main > .skills-section {
 #closePreview:hover {
     background: #bd1725;
 }
+/* HEADER SIZE ADJUSTMENT */
+
+/* Header outer spacing and lines */
+.site-header {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    border-top-width: 1px !important;
+    border-bottom-width: 1px !important;
+}
+
+/* AD Logo only */
+.site-header .logo {
+    font-size: 28px !important;
+    line-height: 1 !important;
+}
+
+/* Hamburger menu button only */
+.site-header .menu-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 7px !important;
+}
+
+/* Hamburger icon */
+.site-header .menu-toggle svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+.site-header {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-block: 11px !important;
+    align-items: center !important;
+}
+
+.site-header .logo,
+.site-header .menu-toggle {
+    margin-block: 0 !important;
+}

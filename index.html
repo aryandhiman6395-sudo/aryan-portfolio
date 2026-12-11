@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Aryan Dhiman — websites, digital products and business solutions."><title>Aryan Dhiman — Digital Portfolio</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body>
+<div class="intro" aria-hidden="true"><span>AD.</span></div>
+<header><nav class="wrap nav"><a class="brand" href="#home"><b>AD</b></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#shop">Shop</a><a href="#contact">Contact</a></div><a class="button navcta" href="#contact">Let's Work Together ↗</a></nav></header>
+<main class="wrap"><section id="home" class="hero reveal"><div class="hero-copy"><p class="eyebrow">Analytics · DEVELOPER</p><h1>Building Digital Experiences That Create <span>Real Impact.</span></h1><p class="lead">I design and develop modern websites, digital products and business solutions that help people and brands grow online.</p></div><div class="hero-photo"><img src="assets/aryan.png" alt="Illustrative portfolio portrait"></div><div class="actions"><button type="button" class="button" id="resumeBtn">
+  Resume ↗
+</button>
+<button class="button outline" id="watch">▶ Watch Intro</button></div><div class="facts"><div><b>Web</b><small>Development</small></div><div><b>UI/UX</b><small>Design</small></div><div><b>Business</b><small>Solutions</small></div><div><b>HR</b><small>Analytics</small></div></div></section>
+<section id="about" class="about reveal">
+    <video class="about-video" autoplay muted loop playsinline controls>
+  <source src="assets/intro1.mp4" type="video/mp4">
+</video>
+<div><p class="eyebrow">ABOUT ME</p><h2>Who I Am &amp; What I Do</h2><p>I'm Aryan Dhiman. I combine design, development and business thinking to build practical digital solutions. I enjoy turning ideas into useful websites, applications and products.</p><div class="tags"><span>Web Development</span><span>HR Analytics</span><span>Business Solutions</span></div><a class="button" href="#contact">Let's Connect ↗</a></div></section>
+<section id="services" class="reveal"><p class="eyebrow">SERVICES</p><div class="section-head"><h2>What I Offer</h2></div><div class="services grid" id="serviceGrid"></div></section>
+<section id="projects" class="reveal"><p class="eyebrow">FEATURED PROJECTS</p><div class="section-head"><h2>Selected Work</h2></div><div class="projects grid" id="projectGrid"></div></section>
+<!-- SHOP SECTION -->
+<section class="shop-section" id="shop">
+
+  <div class="shop-heading">
+    <span class="shop-label">DIGITAL PRODUCTS</span>
+    <h2>Shop</h2>
+  </div>
+
+  <!-- CATEGORY NAVIGATION -->
+  <div class="shop-filters">
+    <button class="shop-filter active" data-filter="all">All</button>
+    <button class="shop-filter" data-filter="portfolio">Portfolio</button>
+    <button class="shop-filter" data-filter="ecommerce">E-commerce</button>
+    <button class="shop-filter" data-filter="excel">Excel</button>
+    <button class="shop-filter" data-filter="other">Other</button>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <div class="shop-grid" id="shopGrid"></div>
+
+</section>
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact reveal">
+
+  <div class="contact-heading">
+    <p class="eyebrow"></p>
+    <h2>Let's Work Together.</h2>
+  </div>
+
+  <form id="contactForm" class="contact-card">
+
+    <h3>Send a Message</h3>
+    <p class="contact-description">
+      Tell me about your idea and requirements.
+    </p>
+
+    <div class="contact-fields">
+
+      <label>
+        First Name *
+        <input type="text" name="firstName"
+          placeholder="First name" required>
+      </label>
+
+      <label>
+        Last Name *
+        <input type="text" name="lastName"
+          placeholder="Last name" required>
+      </label>
+
+      <label>
+        Email Address *
+        <input type="email" name="email"
+          placeholder="Your email" required>
+      </label>
+
+      <label>
+        Phone Number
+        <input type="tel" name="phone"
+          placeholder="Your phone">
+      </label>
+
+      <label class="contact-full">
+        Subject *
+        <select name="service" id="serviceSelect" required>
+          <option value="">Select a subject</option>
+          <option>Website Development</option>
+          <option>UI/UX Design</option>
+          <option>Digital Products</option>
+          <option>Business Automation</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label class="contact-full">
+        Message *
+        <textarea name="message" rows="5"
+          placeholder="Write your message here..."
+          required></textarea>
+      </label>
+
+    </div>
+
+    <button class="button contact-submit" type="submit">
+      Send Message ↗
+    </button>
+
+    <p id="formStatus" role="status"></p>
+
+  </form>
+
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#home"><b></b></a><span>© 2026 Aryan Dhiman</span><a href="#home">Back to top ↑</a></footer><dialog id="modal"><button class="close" aria-label="Close">×</button><div id="modalBody"></div></dialog>
+
+<!-- RESUME PDF VIEWER -->
+
+<dialog id="resumeModal" class="resume-modal">
+
+  <div class="resume-window">
+
+    <div class="resume-header">
+      <h3>My Resume</h3>
+
+      <button type="button" id="closeResume"
+        aria-label="Close resume">
+        ✕
+      </button>
+    </div>
+
+    <div class="resume-download">
+
+      <a href="assets/resume.pdf"
+        download="Aryan-Dhiman-Resume.pdf">
+        Download PDF ↓
+      </a>
+
+    </div>
+
+    <div class="resume-toolbar">
+
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+
+      <span id="zoomLevel">100%</span>
+
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+
+      <select id="pdfSize" aria-label="Page display size">
+        <option value="fit">Fit Width</option>
+        <option value="0.75">75%</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
+
+      <select id="pdfPage" aria-label="Select page"></select>
+
+    </div>
+
+    <div id="pdfViewer" class="pdf-viewer"></div>
+
+  </div>
+
+</dialog>
+<script type="module" src="resume.js"></script>
+</body></html>

@@ -1,0 +1,2 @@
+Open index.html using VS Code Live Server. No npm installation required.
+The portrait and project thumbnails are illustrative crops from the approved design mockup, not actual photos or screenshots. Replace assets/hero.webp, about.webp and project images with your own. The intro video is a local animated title card. Contact form downloads an enquiry; no email, payments or backend are connected. Service prices and real client statistics are intentionally not invented. Edit project and service data in script.js.

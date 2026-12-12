@@ -1,10 +1,94 @@
 const services=[['Website Development','Modern, responsive and performance-focused websites.','<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M1 20h22"/>'],['HR Analytics','Data-driven insights for human resources management.','<path d="m4 20 4-1 12-12-4-4L4 15zM13 6l5 5"/>'],['Digital Products','Website templates and ready-to-use resources.','<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>'],['Business Solutions','Forms, bookings, payments and workflow solutions.','<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>']];
-const projects=[['AURA — Fashion E-Commerce','Fashion shopping platform with Firebase, Razorpay and admin dashboard.','aura.webp'],['ALLHANDED — Digital Agency','Agency website concept for services and digital templates.','allhanded.webp'],['JAARVIX — AI Assistant','Local desktop assistant with voice control and automation.','jaarvix.webp'],['Portfolio Template','Responsive personal portfolio design.','']];
+const projects = [
+
+  [
+    'AARIO — Fashion E-Commerce',
+    'Fashion shopping platform with Firebase, Razorpay and admin dashboard.',
+    'aario.png',
+    'https://aryandhiman6395-sudo.github.io/Shopping-1/'
+  ],
+
+  [
+    'Birthday — Wishing Website',
+    'Beautiful wishes, joyful animations and unforgettable memories.',
+    'birthday.png',
+    'https://aryandhiman6395-sudo.github.io/HappyBirthday/'
+  ],
+
+  [
+    'Habbit Tracker — Dashboard',
+    'Local desktop & mobile storage with dashboard and automation.',
+    'habbit.png',
+    'https://aryandhiman6395-sudo.github.io/habbit/'
+  ],
+
+  [
+    'Portfolio — Fashion & Design',
+    'A stylish, responsive portfolio with premium visuals and seamless navigation.',
+    'fashion.png',
+    'https://github.com/aryandhiman6395-sudo/honey_portfolio'
+  ]
+
+];
+
 const modal=document.querySelector('#modal'), body=document.querySelector('#modalBody');
 function show(html){body.innerHTML=html;modal.showModal()}
 function enquire(service){document.querySelector('#serviceSelect').value=service;modal.close();location.hash='contact'}
 services.forEach(([name,desc,icon],i)=>{const el=document.createElement('button');el.className='card service';el.style.setProperty('--i',i);el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><h3>${name}</h3><p>${desc}</p>`;el.onclick=()=>{show(`<h2>${name}</h2><p>${desc}</p><p>Tell me your requirements to discuss scope, timeline and pricing.</p><button class="button" id="enquire">Request a quote ↗</button>`);document.querySelector('#enquire').onclick=()=>enquire(name)};document.querySelector('#serviceGrid').append(el)});
-projects.forEach(([name,desc,img],i)=>{const el=document.createElement('button');el.className='card project';el.style.setProperty('--i',i);el.innerHTML=`${img?`<img src="assets/${img}" alt="${name} concept preview" loading="lazy">`:'<div class="project-art">AD. Portfolio</div>'}<div class="project-info"><h3>${name}</h3><p>${desc}</p><span class="preview-btn">Preview</span></div>`;el.onclick=()=>show(`<h2>${name}</h2>${img?`<img src="assets/${img}" alt="Concept preview">`:''}<p>${desc}</p><p>Project showcase — live demo link not configured.</p>`);document.querySelector('#projectGrid').append(el)});
+projects.forEach(([name, desc, img, url], i) => {
+
+  const el = document.createElement('button');
+
+  el.type = 'button';
+
+  el.className = 'card project';
+
+  el.style.setProperty('--i', i);
+
+  el.innerHTML = `
+
+    ${img
+      ? `<img src="assets/${img}"
+          alt="${name} concept preview"
+          loading="lazy">`
+      : '<div class="project-art">AD. Portfolio</div>'
+    }
+
+    <div class="project-info">
+
+      <h3>${name}</h3>
+
+      <p>${desc}</p>
+
+      <span class="preview-btn">
+        Preview
+      </span>
+
+    </div>
+
+  `;
+
+  el.onclick = () => {
+
+    if (!url || url.includes('your-')) {
+
+      show(`
+        <h2>${name}</h2>
+        <p>Live preview coming soon.</p>
+      `);
+
+      return;
+
+    }
+
+    openWebsitePreview(name, url);
+
+  };
+
+  document.querySelector('#projectGrid').append(el);
+
+});
+
 document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('close',()=>body.replaceChildren());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.querySelector('#watch').onclick=()=>show('<h2>Portfolio introduction</h2><video controls autoplay muted playsinline src="assets/intro.mp4"></video><p>Animated portfolio introduction.</p>');
 const menu=document.querySelector('.menu'),links=document.querySelector('.links');menu.onclick=()=>{menu.setAttribute('aria-expanded',String(links.classList.toggle('open')))};links.querySelectorAll('a').forEach(a=>a.onclick=()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')});
 if('IntersectionObserver' in window){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e))}

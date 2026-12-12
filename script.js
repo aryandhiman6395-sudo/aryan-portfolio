@@ -30,7 +30,6 @@ const projects = [
   ]
 
 ];
-
 const modal=document.querySelector('#modal'), body=document.querySelector('#modalBody');
 function show(html){body.innerHTML=html;modal.showModal()}
 function enquire(service){document.querySelector('#serviceSelect').value=service;modal.close();location.hash='contact'}

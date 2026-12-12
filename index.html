@@ -158,4 +158,56 @@
 
 </dialog>
 <script type="module" src="resume.js"></script>
+<!-- WEBSITE PREVIEW MODAL -->
+
+<dialog id="websitePreview" class="website-preview">
+
+  <div class="preview-window">
+
+    <div class="preview-header">
+
+      <h3 id="previewTitle">Website Preview</h3>
+
+      <button id="closePreview" type="button"
+        aria-label="Close preview">✕</button>
+
+    </div>
+
+    <div class="preview-toolbar">
+
+      <button class="device-btn active"
+        data-device="desktop">Desktop</button>
+
+      <button class="device-btn"
+        data-device="tablet">Tablet</button>
+
+      <button class="device-btn"
+        data-device="mobile">Mobile</button>
+
+    </div>
+
+    <div class="preview-container">
+
+      <iframe id="websiteFrame"
+        title="Live website preview"
+        src="about:blank">
+      </iframe>
+
+    </div>
+
+    <div class="preview-footer">
+
+      <a id="liveWebsite"
+        target="_blank"
+        rel="noopener noreferrer">
+        Open Live Website ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</dialog>
+
+<script defer src="preview.js"></script>
 </body></html>

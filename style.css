@@ -684,3 +684,272 @@
     margin-top: 16px;
   }
 }
+/* =================================
+   LIVE WEBSITE PREVIEW
+================================= */
+
+.website-preview {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+.website-preview::backdrop {
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+}
+
+.website-preview[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-window {
+  width: 94%;
+  max-width: 1400px;
+  height: 92vh;
+  height: 92dvh;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: previewOpen 0.4s ease;
+}
+
+/* HEADER */
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.preview-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#closePreview {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+/* DEVICE TOOLBAR */
+
+.preview-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.device-btn {
+  padding: 9px 18px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.device-btn.active {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* WEBSITE FRAME */
+
+.preview-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: flex-start;
+  overflow: auto;
+  padding: 15px;
+  background: #f2f2f4;
+}
+
+#websiteFrame {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  transition: width 0.35s ease;
+  box-sizing: border-box;
+}
+
+/* FOOTER */
+
+.preview-footer {
+  padding: 15px;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+#liveWebsite {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* POPUP ANIMATION */
+
+@keyframes previewOpen {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  .preview-window {
+    width: 97%;
+    height: 95dvh;
+    border-radius: 16px;
+  }
+
+  .preview-header {
+    padding: 12px;
+  }
+
+  .preview-header h3 {
+    font-size: 15px;
+  }
+
+  .device-btn {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+
+  .preview-container {
+    padding: 6px;
+  }
+
+  .preview-footer {
+    padding: 12px;
+  }
+
+}
+/* FULL SCREEN WEBSITE PREVIEW */
+
+#websitePreview {
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+#websitePreview .preview-window {
+  width: 100% !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+/* REMOVE WEBSITE FRAME GAP */
+
+#websitePreview .preview-container {
+  padding: 0 !important;
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+#websiteFrame {
+  border: none !important;
+  border-radius: 0 !important;
+  height: 100%;
+}
+
+/* MOBILE FULL SCREEN */
+
+@media (max-width: 600px) {
+
+  #websitePreview .preview-window {
+    width: 100% !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+
+  #websitePreview .preview-header {
+    padding: 10px 12px;
+  }
+
+  #websitePreview .preview-toolbar {
+    padding: 8px;
+  }
+
+  #websitePreview .preview-footer {
+    padding: 10px;
+  }
+
+}
+/* HIDE DEVICE OPTIONS ON MOBILE */
+
+@media (max-width: 768px) {
+
+  #websitePreview .preview-toolbar {
+    display: none !important;
+  }
+
+  #websiteFrame {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #websitePreview .preview-container {
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+}
+/* REMOVE LIVE WEBSITE BUTTON */
+
+#websitePreview .preview-footer {
+  display: none !important;
+}

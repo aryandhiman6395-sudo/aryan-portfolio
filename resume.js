@@ -15,9 +15,7 @@ let pdfScale = 1;
 let fitWidth = true;
 let renderVersion = 0;
 let oldOverflow = "";
-
 // DISPLAY PDF PAGES
-
 async function renderPDF() {
 
   if (!pdfDocument || !modal.open) return;
